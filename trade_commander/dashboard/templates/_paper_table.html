@@ -1,0 +1,42 @@
+{% if rows %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Symbol</th>
+          <th>Status</th>
+          <th>Entry date</th>
+          <th>Entry</th>
+          <th>Qty</th>
+          <th>SL</th>
+          <th>T1</th>
+          <th>T2</th>
+          <th>Exit</th>
+          <th>PnL</th>
+          <th>R</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for trade in rows %}
+          <tr>
+            <td>{{ trade.id }}</td>
+            <td><a href="/assets/{{ trade.symbol }}">{{ trade.symbol }}</a></td>
+            <td>{{ trade.status.value }}</td>
+            <td>{{ trade.entry_date|datetime }}</td>
+            <td>{{ trade.entry_price|number }}</td>
+            <td>{{ trade.quantity|number }}</td>
+            <td>{{ trade.stop_loss|optional_number }}</td>
+            <td>{{ trade.target_1|optional_number }}</td>
+            <td>{{ trade.target_2|optional_number }}</td>
+            <td>{{ trade.exit_price|optional_number }}</td>
+            <td>{{ trade.realized_pnl|optional_number }}</td>
+            <td>{{ trade.realized_r|optional_number }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="empty">No trades in this section.</div>
+{% endif %}

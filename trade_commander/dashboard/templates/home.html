@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Trade Commander{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1>Home</h1>
+      <div class="muted">Local SQLite view of regime, saved decisions, and tracking performance.</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="metric">
+      <div class="label">Market regime</div>
+      <div class="value">{{ regime.regime.value }}</div>
+      <div class="muted">{{ regime.benchmark_symbol }}</div>
+    </div>
+    <div class="metric">
+      <div class="label">Saved decisions</div>
+      <div class="value">{{ latest_decisions|length }}</div>
+      <div class="muted">latest rows shown below</div>
+    </div>
+    <div class="metric">
+      <div class="label">Strategies tracked</div>
+      <div class="value">{{ performance.by_strategy|length }}</div>
+      <div class="muted">from saved outcomes</div>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>Latest Scan Summary</h2>
+    {% if summary %}
+      <div class="grid">
+        {% for decision, count in summary %}
+          <div class="metric">
+            <div class="label">{{ decision }}</div>
+            <div class="value">{{ count }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty">No saved scan decisions yet. Run <code>python -m trade_commander scan --symbols ... --save</code> or <code>python -m trade_commander daily run</code>.</div>
+    {% endif %}
+  </section>
+
+  <section class="section">
+    <h2>Latest Decisions</h2>
+    {% with rows=latest_decisions %}
+      {% include "_decisions_table.html" %}
+    {% endwith %}
+  </section>
+{% endblock %}

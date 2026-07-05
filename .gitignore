@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Local configuration and data
+.env
+*.sqlite
+*.sqlite3
+reports/backtests/
+reports/daily/
+
+# Editors and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,38 @@
+{% if rows %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Symbol</th>
+          <th>Date</th>
+          <th>Decision</th>
+          <th>Score</th>
+          <th>Strategy</th>
+          <th>Entry</th>
+          <th>SL</th>
+          <th>T1</th>
+          <th class="wrap">Warnings</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <td>{{ row.id }}</td>
+            <td><a href="/assets/{{ row.symbol }}">{{ row.symbol }}</a></td>
+            <td>{{ row.as_of_date|datetime }}</td>
+            <td><span class="pill decision-{{ row.decision }}">{{ row.decision }}</span></td>
+            <td>{{ row.score|number }}</td>
+            <td>{{ row.primary_strategy }}</td>
+            <td>{{ row.entry_trigger|optional_number }}</td>
+            <td>{{ row.stop_loss|optional_number }}</td>
+            <td>{{ row.target_1|optional_number }}</td>
+            <td class="wrap">{{ row.warnings|join("; ") }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="empty">No saved decisions yet.</div>
+{% endif %}

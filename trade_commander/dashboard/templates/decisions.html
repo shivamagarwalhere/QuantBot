@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Decisions - Trade Commander{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1>Decisions</h1>
+      <div class="muted">Saved deterministic decision snapshots from SQLite.</div>
+    </div>
+  </div>
+
+  <section class="section">
+    <form class="filters" method="get" action="/decisions">
+      <label>
+        Decision
+        <select name="decision">
+          <option value="">All</option>
+          {% for option in decision_options %}
+            <option value="{{ option }}" {% if filters.decision == option %}selected{% endif %}>{{ option }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>
+        Symbol
+        <input name="symbol" value="{{ filters.symbol }}" placeholder="RELIANCE">
+      </label>
+      <label>
+        Min score
+        <input name="min_score" type="number" step="0.01" value="{{ filters.min_score or '' }}">
+      </label>
+      <label>
+        Max score
+        <input name="max_score" type="number" step="0.01" value="{{ filters.max_score or '' }}">
+      </label>
+      <label>
+        Strategy
+        <select name="strategy">
+          <option value="">All</option>
+          {% for option in strategy_options %}
+            <option value="{{ option }}" {% if filters.strategy == option %}selected{% endif %}>{{ option }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button type="submit">Apply</button>
+    </form>
+  </section>
+
+  <section class="section">
+    <h2>Latest Decisions</h2>
+    {% include "_decisions_table.html" %}
+  </section>
+{% endblock %}

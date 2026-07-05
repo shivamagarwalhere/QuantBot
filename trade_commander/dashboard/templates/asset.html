@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}{{ symbol }} - Trade Commander{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1>{{ symbol }}</h1>
+      <div class="muted">Candles, indicators, and saved decisions.</div>
+    </div>
+  </div>
+
+  <div class="split">
+    <section class="section">
+      <h2>Price</h2>
+      {% if price_chart %}
+        {{ price_chart|safe }}
+      {% else %}
+        <div class="empty">No price chart available. Ingest local candles first.</div>
+      {% endif %}
+    </section>
+    <section class="section">
+      <h2>Latest Decision</h2>
+      {% if latest_decision %}
+        <h3><span class="pill decision-{{ latest_decision.decision }}">{{ latest_decision.decision }}</span> {{ latest_decision.score|number }}/100</h3>
+        <div>Strategy: {{ latest_decision.primary_strategy }}</div>
+        <div>Entry: {{ latest_decision.entry_trigger|optional_number }}</div>
+        <div>SL: {{ latest_decision.stop_loss|optional_number }}</div>
+        {% if latest_decision.reasons %}
+          <ul class="clean">
+            {% for reason in latest_decision.reasons[:5] %}
+              <li>{{ reason }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% else %}
+        <div class="empty">No saved decision for {{ symbol }}.</div>
+      {% endif %}
+    </section>
+  </div>
+
+  <section class="section">
+    <h2>Latest Candles</h2>
+    {% if candles %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Open</th>
+              <th>High</th>
+              <th>Low</th>
+              <th>Close</th>
+              <th>Volume</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for candle in candles[-12:] %}
+              <tr>
+                <td>{{ candle.timestamp|datetime }}</td>
+                <td>{{ candle.open|number }}</td>
+                <td>{{ candle.high|number }}</td>
+                <td>{{ candle.low|number }}</td>
+                <td>{{ candle.close|number }}</td>
+                <td>{{ candle.volume|number }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty">No candles found for {{ symbol }}.</div>
+    {% endif %}
+  </section>
+
+  <section class="section">
+    <h2>Latest Indicators</h2>
+    {% if indicator_rows %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Close</th>
+              <th>EMA20</th>
+              <th>EMA50</th>
+              <th>EMA200</th>
+              <th>RSI14</th>
+              <th>MACD</th>
+              <th>Hist</th>
+              <th>ATR%</th>
+              <th>Vol ratio</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in indicator_rows %}
+              <tr>
+                <td>{{ row.timestamp|datetime }}</td>
+                <td>{{ row.close|number }}</td>
+                <td>{{ row.ema_20|optional_number }}</td>
+                <td>{{ row.ema_50|optional_number }}</td>
+                <td>{{ row.ema_200|optional_number }}</td>
+                <td>{{ row.rsi_14|optional_number }}</td>
+                <td>{{ row.macd_line|optional_number }}</td>
+                <td>{{ row.histogram|optional_number }}</td>
+                <td>{{ ((row.atr_pct_14 * 100) if row.atr_pct_14 else None)|optional_number }}</td>
+                <td>{{ row.volume_ratio_20|optional_number }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty">No indicator rows available.</div>
+    {% endif %}
+  </section>
+
+  <section class="section">
+    <h2>Historical Decisions</h2>
+    {% with rows=historical_decisions %}
+      {% include "_decisions_table.html" %}
+    {% endwith %}
+  </section>
+{% endblock %}

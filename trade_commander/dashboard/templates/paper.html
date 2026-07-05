@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Paper Trades - Trade Commander{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1>Paper Trades</h1>
+      <div class="muted">Manual paper ledger stored in SQLite.</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="metric">
+      <div class="label">Closed trades</div>
+      <div class="value">{{ summary.total }}</div>
+    </div>
+    <div class="metric">
+      <div class="label">Win rate</div>
+      <div class="value">{{ summary.win_rate|pct }}</div>
+    </div>
+    <div class="metric">
+      <div class="label">Realized PnL</div>
+      <div class="value">{{ summary.total_pnl|number }}</div>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>Open Trades</h2>
+    {% with rows=open_trades %}
+      {% include "_paper_table.html" %}
+    {% endwith %}
+  </section>
+
+  <section class="section">
+    <h2>Closed Trades</h2>
+    {% with rows=closed_trades %}
+      {% include "_paper_table.html" %}
+    {% endwith %}
+  </section>
+
+  {% if cancelled_trades %}
+    <section class="section">
+      <h2>Cancelled Trades</h2>
+      {% with rows=cancelled_trades %}
+        {% include "_paper_table.html" %}
+      {% endwith %}
+    </section>
+  {% endif %}
+{% endblock %}
